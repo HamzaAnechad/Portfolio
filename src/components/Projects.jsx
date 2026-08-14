@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import podImg from '../assets/pod.png';
+import portfolioImg from '../assets/portfolio.png';
 
 function Projects() {
   const { locale, t } = useLanguage();
@@ -8,9 +10,22 @@ function Projects() {
   // Hna candy-ro data l-static (technologies, links, category) 
   // w ghadi n-jme3oha m3a texts translated (title, desc) mn t.projects.items
   const projectsConfig = [
-    { id: 1, tech: ['React', 'Node.js', 'MongoDB'], category: 'fullstack', github: '#', demo: '#' },
-    { id: 2, tech: ['React', 'CSS Modules', 'Vite'], category: 'frontend', github: '#', demo: '#' },
-    { id: 3, tech: ['Laravel', 'MySQL', 'Tailwind'], category: 'backend', github: '#', demo: '#' }
+    { 
+      id: 1, 
+      tech: ['React', 'TypeScript', 'Symfony', 'MySQL', 'Docker', 'Vite'], 
+      category: 'fullstack', 
+      github: '', // Khawya hit ma-tla3ch l Git
+      demo: 'https://drive.google.com/file/d/1CRSz6d60nPmJPwCpLWAzYUuLgZQqx34j/view?usp=sharing',
+      image: podImg // <-- Hna
+    },
+    { 
+      id: 2, 
+      tech: ['React', 'Custom CSS', 'Vite'], 
+      category: 'frontend', 
+      github: 'https://github.com/HamzaAnechad/Portfolio', 
+      demo: 'https://hamzaanechad.vercel.app',
+      image: portfolioImg // <-- Hna
+    }
   ];
 
   const projectsData = t.projects.items.map(item => {
@@ -66,7 +81,11 @@ function Projects() {
             <div className="project-card" key={project.id}>
               <div className="project-cover">
                 <div className="cover-glow"></div>
-                <div className="cover-icon">{project.title ? project.title[0] : 'P'}</div>
+                {project.image ? (
+                  <img src={project.image} alt={project.title} className="project-cover-img" />
+                ) : (
+                  <div className="cover-icon">{project.title ? project.title[0] : 'P'}</div>
+                )}
               </div>
               <div className="project-body">
                 <h3 className="project-title">{project.title}</h3>
@@ -77,8 +96,19 @@ function Projects() {
                   ))}
                 </div>
                 <div className="project-links">
-                  <a href={project.demo} className="project-link demo-link">{t.projects.btnDemo}</a>
-                  <a href={project.github} className="project-link github-link">{t.projects.btnGithub}</a>
+                  {project.demo && (
+                    <a href={project.demo} target="_blank" rel="noopener noreferrer" className="project-link demo-link">
+                      {project.id === 2 
+                        ? (locale === 'ar' ? 'زيارة الموقع' : locale === 'fr' ? 'Visiter le site' : 'Visit Site') 
+                        : t.projects.btnDemo
+                      }
+                    </a>
+                  )}
+                  {project.github && (
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-link github-link">
+                      {t.projects.btnGithub}
+                    </a>
+                  )}
                 </div>
               </div>
             </div>

@@ -32,21 +32,16 @@ export const translations = {
       filterFullstack: 'مشاريع متكاملة',
       btnDemo: 'المعاينة',
       btnGithub: 'الكود المصدري',
-      items: [
+            items: [
         {
           id: 1,
-          title: 'منصة التجارة الإلكترونية',
-          desc: 'متجر إلكتروني متكامل يحتوي على سلة تسوق، دفع إلكتروني، ولوحة تحكم شاملة للمنتجات والمبيعات.',
+          title: 'منصة الطباعة عند الطلب',
+          desc: 'منصة متكاملة (Full-stack) للطباعة عند الطلب تتيح للمستخدمين تخصيص وتصميم المنتجات وطلبها، مع نظام إدارة متكامل ومحاكي لبيئة العمل باستخدام Docker.',
         },
         {
           id: 2,
-          title: 'موقع شركة عقارية',
-          desc: 'موقع تعريفي لشركة عقارات مع إمكانية البحث وتصفية العقارات وعرض تفاصيلها وموقعها الجغرافي.',
-        },
-        {
-          id: 3,
-          title: 'نظام إدارة الدعم الفني',
-          desc: 'لوحة تحكم لإدارة وحل تذاكر الدعم الفني للعملاء بكفاءة مع إمكانية إسناد المهام للموظفين.',
+          title: 'معرض أعمالي التفاعلي',
+          desc: 'موقع ويب شخصي تعريفي متعدد اللغات لعرض مشاريعي ومهاراتي، مبني باستخدام React مع دعم كامل للغات (العربية، الإنجليزية، الفرنسية) واتجاه النصوص التلقائي.',
         }
       ]
     },
@@ -105,21 +100,16 @@ export const translations = {
       filterFullstack: 'Full-Stack',
       btnDemo: 'Live Demo',
       btnGithub: 'Source Code',
-      items: [
+            items: [
         {
           id: 1,
-          title: 'E-Commerce Platform',
-          desc: 'A complete online store with shopping cart, electronic payment, and an admin dashboard for products and sales.',
+          title: 'Print-on-Demand Platform',
+          desc: 'A full-stack Print-on-Demand application allowing users to customize and order merchandise, containerized with Docker, featuring an administrative control panel.',
         },
         {
           id: 2,
-          title: 'Real Estate Website',
-          desc: 'A real estate directory website with property search and filtering, detail view, and map integration.',
-        },
-        {
-          id: 3,
-          title: 'Ticketing Support System',
-          desc: 'An admin panel to manage customer support tickets efficiently, with task assignments to employees.',
+          title: 'Interactive React Portfolio',
+          desc: 'A modern, responsive multilingual portfolio website built with React to showcase my skills and projects, featuring RTL and LTR support.',
         }
       ]
     },
@@ -178,21 +168,16 @@ export const translations = {
       filterFullstack: 'Full-Stack',
       btnDemo: 'Démo Live',
       btnGithub: 'Code Source',
-      items: [
+            items: [
         {
           id: 1,
-          title: 'Plateforme E-Commerce',
-          desc: 'Une boutique en ligne complète avec panier, paiement sécurisé, et un tableau de bord d\'administration.',
+          title: 'Plateforme de Print-on-Demand',
+          desc: 'Une application Full-stack de Print-on-Demand permettant aux utilisateurs de personnaliser et commander des articles, dockerisée avec un panneau d\'administration.',
         },
         {
           id: 2,
-          title: 'Site Immobilier',
-          desc: 'Un site d\'annonces immobilières avec recherche, filtres avancés, fiches de détails et carte.',
-        },
-        {
-          id: 3,
-          title: 'Système de Support',
-          desc: 'Un outil pour gérer efficacement les tickets d\'assistance client avec assignation des tâches.',
+          title: 'Portfolio Interactif React',
+          desc: 'Un portfolio moderne, responsive et multilingue conçu avec React pour présenter mon parcours, mes compétences et mes projets.',
         }
       ]
     },
