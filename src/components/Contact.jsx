@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import emailjs from '@emailjs/browser';
 import { useLanguage } from '../context/LanguageContext';
 
 function Contact() {
@@ -10,12 +11,40 @@ function Contact() {
     message: ''
   });
 
-  const handleSubmit = (e) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (formData.name && formData.email && formData.message) {
-      setFormSubmitted(true);
-      setFormData({ name: '', email: '', message: '' });
-      setTimeout(() => setFormSubmitted(false), 5000);
+      setIsSubmitting(true);
+
+      const serviceId = "service_tdvxiuq";
+      const templateId = "template_72nyfwf";
+      const publicKey = "oLFWJ7rOPZk61_LaB";
+
+      try {
+        await emailjs.send(
+          serviceId,
+          templateId,
+          {
+            from_name: formData.name,
+            name: formData.name,
+            email: formData.email,
+            reply_to: formData.email,
+            message: formData.message
+          },
+          publicKey
+        );
+
+        setFormSubmitted(true);
+        setFormData({ name: '', email: '', message: '' });
+        setTimeout(() => setFormSubmitted(false), 5000);
+      } catch (error) {
+        console.error("EmailJS Error:", error);
+        alert("Something went wrong. Please try again.");
+      } finally {
+        setIsSubmitting(false);
+      }
     }
   };
 
@@ -103,7 +132,13 @@ function Contact() {
                     placeholder={t.contact.placeholderMessage}
                   ></textarea>
                 </div>
-                <button type="submit" className="btn btn-primary submit-btn">{t.contact.btnSubmit}</button>
+                <button 
+                  type="submit" 
+                  className="btn btn-primary submit-btn"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? '...' : t.contact.btnSubmit}
+                </button>
               </form>
             )}
           </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import heroImg from '../assets/hero.png';
+import heroImg from '../assets/me.jpeg';
 
 function Hero() {
   const { t } = useLanguage();
